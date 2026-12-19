@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACKROOMS WIKI — オリジナル階層記録</title>
+<meta name="description" content="オリジナルBackrooms階層を記録する非公式Wiki。Level 1:47「放送終了後の待合室」ほか。">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#e8e3c8; --paper:#f7f3df; --paper2:#fffdf0; --ink:#24231a; --muted:#6d6a55;
+  --line:#c9c29a; --accent:#8a7d1f; --accent2:#315c4d; --danger:#a52a21; --dark:#1d1c14;
+  --yellow:#d8c95c; --shadow:0 10px 30px rgba(60,55,20,.18); --radius:14px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 4px),
+  linear-gradient(180deg,#ded7ae,var(--bg) 320px);
+  color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75}
+a{color:#245c46;text-underline-offset:3px} a:hover{color:var(--danger)}
+button,input,select,textarea{font:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(29,28,20,.96);color:#f3ecc9;border-bottom:4px solid var(--yellow)}
+.topbar-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 18px}
+.logo{display:flex;align-items:center;gap:11px;color:#fff8d6;text-decoration:none;font-weight:900;letter-spacing:.08em;line-height:1.1}
+.logo-mark{width:38px;height:38px;border:2px solid var(--yellow);display:grid;place-items:center;font-family:ui-monospace,monospace;color:var(--yellow);background:#111}
+.logo small{display:block;font-size:10px;letter-spacing:.22em;color:#cabd7d;font-weight:700}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{color:#eee6bd;text-decoration:none;padding:7px 10px;border-radius:8px;font-size:14px;font-weight:700}
+nav.main a:hover,nav.main a.active{background:#3a3825;color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 70px}
+.hero{position:relative;overflow:hidden;border:1px solid #a99f68;border-radius:20px;background:linear-gradient(180deg,#f4edbd 0 58%,#b9ad72 58% 59%,#8f8352 59%);box-shadow:var(--shadow);padding:34px 34px 0;min-height:360px}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(90,80,30,.14) 118px 120px);pointer-events:none}
+.hero .stamp{font-family:ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;font-size:13px;color:#5b552f}
+.hero h1{position:relative;margin:8px 0 6px;font-size:clamp(34px,6vw,64px);line-height:1.08;letter-spacing:.02em}
+.hero p.lead{position:relative;max-width:680px;font-size:17px;margin:10px 0 20px}
+.hero-actions{position:relative;display:flex;gap:10px;flex-wrap:wrap;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid #7d743f;background:var(--paper2);color:var(--ink);padding:9px 15px;border-radius:10px;text-decoration:none;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #7d743f}
+.btn:hover{transform:translateY(-1px);color:var(--ink)} .btn.primary{background:var(--dark);color:#fff3bd;border-color:var(--dark);box-shadow:0 3px 0 #000}
+.btn.danger{background:#fff1ef;color:var(--danger);border-color:#c98a83;box-shadow:0 3px 0 #c98a83}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.waiting{position:relative;height:118px;margin-top:22px}
+.chair-row{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:space-around;align-items:flex-end}
+.person{width:54px;text-align:center;opacity:.92}
+.person svg{width:48px;height:64px;display:block;margin:auto}
+.chair{height:10px;background:#4c472b;border-radius:3px;margin-top:-8px;position:relative}
+.chair:before,.chair:after{content:"";position:absolute;top:10px;width:5px;height:28px;background:#4c472b}.chair:before{left:5px}.chair:after{right:5px}
+.clock{position:absolute;right:34px;top:30px;width:92px;height:92px;border:6px solid #55502f;border-radius:50%;background:#fffbe8;display:grid;place-items:center;font-family:ui-monospace,monospace;font-weight:900;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:22px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 18px rgba(60,55,20,.10);padding:22px}
+.card h2{margin:0 0 12px;font-size:22px;border-bottom:2px solid var(--yellow);padding-bottom:7px}
+.card h3{margin:20px 0 6px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.searchbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.searchbar input[type=search]{flex:1;min-width:210px;padding:11px 13px;border:1px solid #a99f68;border-radius:10px;background:#fffef6}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 16px}
+.chip{border:1px solid #a99f68;background:#fffbe8;border-radius:999px;padding:4px 11px;cursor:pointer;font-weight:700;font-size:13px}
+.chip.on{background:var(--dark);color:#fff3bd}
+.level-list{display:grid;gap:13px}
+.level-card{display:grid;grid-template-columns:118px 1fr;gap:16px;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:15px;text-decoration:none;color:var(--ink)}
+.level-card:hover{border-color:var(--accent);box-shadow:var(--shadow);color:var(--ink)}
+.level-thumb{min-height:104px;border-radius:9px;background:linear-gradient(180deg,#efe6ae 0 62%,#938653 62%);border:1px solid #b3a76f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:ui-monospace,monospace;text-align:center;padding:8px;overflow:hidden}
+.level-thumb b{font-size:20px;line-height:1.15}.level-thumb span{font-size:11px;letter-spacing:.14em}
+.level-card h3{margin:0 0 3px;font-size:19px}.level-card p{margin:4px 0;color:#4c4a38}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.badge{font-size:11px;font-weight:900;letter-spacing:.04em;border:1px solid #b8ad77;background:#f3edc9;border-radius:999px;padding:2px 8px}
+.badge.red{background:#f7d9d4;border-color:#c98a83;color:#7d1d15}.badge.green{background:#d9eadc;border-color:#8fb59b;color:#214c36}
+.side-list{list-style:none;margin:0;padding:0}.side-list li{padding:9px 0;border-bottom:1px dashed var(--line)}
+.side-list li:last-child{border-bottom:0}
+.notice{border-left:5px solid var(--danger);background:#fff4e8;padding:12px 15px;border-radius:0 10px 10px 0;margin:16px 0}
+.article{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:30px}
+.article h1{margin:4px 0 4px;font-size:clamp(30px,5vw,48px);line-height:1.2}
+.kicker{font-family:ui-monospace,monospace;letter-spacing:.16em;color:var(--accent);font-weight:900;font-size:13px}
+.article-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.infobox{background:#fffbe8;border:1px solid #a99f68;border-radius:12px;overflow:hidden;position:sticky;top:82px}
+.infobox .visual{height:170px;background:linear-gradient(180deg,#f0e7b2 0 62%,#8f8352 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:ui-monospace,monospace;border-bottom:1px solid #a99f68;text-align:center;padding:12px}
+.infobox .visual b{font-size:30px}.infobox table{width:100%;border-collapse:collapse;font-size:14px}
+.infobox th,.infobox td{padding:9px 12px;border-bottom:1px solid #ddd29c;text-align:left;vertical-align:top}
+.infobox th{width:42%;background:#f1e9bd}
+.toc{background:#fffdf0;border:1px solid var(--line);border-radius:10px;padding:13px 18px;margin:18px 0}
+.toc ol{margin:5px 0;padding-left:22px}
+.article h2{margin:30px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--yellow);font-size:24px}
+.article p{margin:9px 0}.article ul{padding-left:1.35em}
+blockquote.log{margin:14px 0;background:#24231a;color:#eee6bd;border-left:5px solid var(--yellow);padding:16px 18px;border-radius:0 10px 10px 0;font-family:ui-monospace,monospace;font-size:14px;white-space:pre-wrap}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
+.field label{font-weight:900;font-size:14px}.field .hint{font-size:12px;color:var(--muted);font-weight:400}
+.field input,.field select,.field textarea{border:1px solid #a99f68;border-radius:9px;background:#fffef6;padding:10px 11px;width:100%}
+.field textarea{min-height:105px;resize:vertical;line-height:1.65}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+footer{max-width:1180px;margin:auto;padding:0 18px 44px;color:var(--muted);font-size:13px}
+.empty{text-align:center;padding:42px 18px;border:2px dashed #b8ad77;border-radius:14px;background:#fffbe8}
+:focus-visible{outline:3px solid #245c46;outline-offset:2px}
+@media(max-width:860px){
+  .grid,.article-grid{grid-template-columns:1fr}.infobox{position:static;order:-1}
+  .hero{padding:26px 20px 0}.clock{display:none}.person:nth-child(n+5){display:none}
+  nav.main{order:3;width:100%;justify-content:flex-start}.topbar-in{flex-wrap:wrap}
+  .article{padding:22px 18px}.form{grid-template-columns:1fr}.level-card{grid-template-columns:92px 1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="logo" href="#/"><span class="logo-mark">▦</span><span>BACKROOMS WIKI<small>ORIGINAL LEVEL ARCHIVE</small></span></a>
+  <nav class="main" id="mainNav" aria-label="メインナビゲーション">
+    <a href="#/" data-nav="home">トップ</a>
+    <a href="#/levels" data-nav="levels">階層一覧</a>
+    <a href="#/entities" data-nav="entities">実体</a>
+    <a href="#/objects" data-nav="objects">オブジェクト</a>
+    <a href="#/logs" data-nav="logs">探索ログ</a>
+    <a href="#/guide" data-nav="guide">書き方</a>
+    <a href="#/new" data-nav="new">＋ 新規階層</a>
+  </nav>
+</div></header>
+<main class="wrap" id="app" tabindex="-1"></main>
+<footer>
+  <p>これはオリジナル階層を記録するための非公式ファンWikiです。既存のBackrooms Wikiの文章・画像は使用していません。</p>
+  <p>このブラウザで追加・編集した下書きは、この端末のブラウザ内に保存されます。正式記事としてサイトに載せたい内容は、記事ページの「Markdownをコピー」から共有できます。</p>
+</footer>
+<script>
+"use strict";
+const SEED_LEVELS = [
+{
+  id:"level-147", designation:"Level 1:47", title:"放送終了後の待合室", status:"下書き",
+  danger:"Class 2", safety:"不安定", entitiesPresent:"多数", recommended:"1人（増えても意味はない）",
+  summary:"午前1時47分で止まった待合室が、受付も出口もないまま無限に続く階層。椅子に座る人々は全員、正面を向いている。",
+  description:"Level 1:47は、市役所、病院、駅の待合室を混ぜたような空間である。壁の時計はすべて午前1時47分を指し、秒針だけが小さく震えている。蛍光灯は消えない。窓の外は真っ暗で、時々、放送終了後の砂嵐のようなノイズが横切る。\n\n座席はどこまで歩いても途切れない。空席は少なく、座っている人々はピクトグラムのように輪郭が単純で、顔の造りを確認できない。全員が正面を向いており、こちらが通り過ぎても視線だけがついてくる感覚がある。",
+  properties:"・時計は1:47から進まないが、体感時間だけが長くなる。\n・番号表示板には、存在しないはずの番号が時々追加される。\n・館内アナウンスは穏やかな女性の声で、実在しない窓口を案内する。\n・歩くほど座席の数が増え、振り返ると来た道にも新しい椅子が置かれている。\n・自分の番号札の数字は、見ていない間に変わることがある。",
+  entities:"正面の人々：座席に座り続ける実体。通常は動かないが、呼ばれた番号の持ち主が立つと、全員が一斉にその人物へ顔を向ける。\n\n受付の人：遠くの受付カウンターの向こうにいる影。近づくとカウンターごと遠ざかるため、顔を確認した記録はない。",
+  entrances:"・閉館後の公共施設で、消えたはずの待合室の明かりを見つけて入る。\n・深夜1時47分、放送終了直後のテレビ画面を長く見つめる。\n・番号札を持ったまま、待合室の壁に背中から倒れ込む（未確認）。",
+  exits:"・自分の番号が3回呼ばれるまで、決して立たずに座り続ける。4回目のアナウンスが途中で途切れたら、空席だったはずの椅子の下に出口が現れるという。\n・「本日の受付は終了しました」というアナウンスを最後まで聞く。ただし、そのアナウンスが流れた記録はまだない。",
+  donts:"・自分の番号が呼ばれても立たないこと。\n・座っている人々の人数を数えないこと。数え終わる頃には、必ず1人増えている。\n・空席に荷物を置いて席を取らないこと。その席は、あなたのための席になる。",
+  log:"記録001／探索者不明\n01:47　待合室に到着。番号札は147番。\n01:47　アナウンス「画面前の方、147番。受付までお越しください」\n01:47　立たなかった。全員がこちらを向いた。\n01:47　まだ1時47分。人数を数えるのはやめた。さっきより増えている。",
+  tags:"待合室, ピクトグラム, アナウンス, 1時47分, 日本風", updated:"2026-12-19"
+},
+{
+  id:"level-365", designation:"Level 36.5", title:"体温の廊下", status:"要調査",
+  danger:"Class 1", safety:"比較的安全", entitiesPresent:"少数", recommended:"1〜2人",
+  summary:"学校の保健室へ続く廊下が終わらない階層。すべての温度計が36.5℃を示し、異常なのは自分の体温だけである。",
+  description:"Level 36.5は、夕方の学校のような廊下である。教室のドアはすべて閉まっており、中から授業の声は聞こえない。廊下の壁には体温計、気温計、水温計が等間隔に掛けられ、どれも36.5℃を指している。\n\n突き当たりには「保健室」と書かれたドアが見えるが、歩いても距離が縮まらない。代わりに、脇のドアの札が少しずつ変わっていく。「相談室」「隔離室」「安静室」「画面前室」。",
+  properties:"・室温、湿度、時計の表示がすべて36.5に関係する数値になる。\n・自分の体温を測ると、最初は必ず36.5℃である。\n・何度も測り直すと、少しずつ数値が上がっていく。\n・37.0℃を超えた瞬間、廊下の照明が一段暗くなり、隔離室のドアだけが開く。",
+  entities:"養護教諭：保健室のドアの向こう側にいる気配。名前を呼ぶ声だけが聞こえ、姿を見た記録はない。\n\n検温の列：時々、廊下の先に整列した影が見える。近づくと、体温計だけが床に並んでいる。",
+  entrances:"・学校の保健室の前で、体温を測り直し続ける。\n・発熱した状態で、知らない廊下のドアを開ける（未確認）。",
+  exits:"・体温が36.5℃に戻るまで、廊下のベンチで安静にする。\n・隔離室に入らず、「異常なし」と書かれたドアを選ぶ。ただし、そのドアは体温が上がるほど見つけにくくなる。",
+  donts:"・体温を何度も測り直さないこと。\n・名前を呼ばれても、保健室のドアを開けないこと。\n・「平熱です」という貼り紙を信じすぎないこと。",
+  log:"記録002／下書き\n1回目　36.5℃。異常なし。\n2回目　36.5℃。廊下が少し長くなった。\n3回目　36.8℃。誰かが名前を呼んだ。\n4回目　測るのをやめた。ドアの札が「隔離室」に変わっていた。",
+  tags:"学校, 保健室, 体温, 廊下, 36.5℃", updated:"2026-12-19"
+},
+{
+  id:"level-hitoame", designation:"Level 人雨", title:"降水確率100％のホーム", status:"要調査",
+  danger:"Class 3", safety:"危険", entitiesPresent:"多数", recommended:"行かないこと",
+  summary:"誰もいない駅のホームに、雨の代わりに人型の影がゆっくり降ってくる階層。天気予報は、やがてあなたの名前を読み始める。",
+  description:"Level 人雨は、深夜の駅のホームである。電車は来ない。時刻表には、すべての列車が「画面前行き」と表示されている。\n\n雨音はするのに、地面は濡れていない。よく見ると、空から人型の影がゆっくりと降りてきて、地面に触れる直前で消えている。影同士がぶつかることはなく、傘をさすと、その上に影が立ったままになる。",
+  properties:"・降水確率は常に100％と表示される。\n・人型の影は音を立てずに落ち、着地の瞬間だけ小さな足音がする。\n・ホームのアナウンスは天気予報を読み上げ、地域名が少しずつ探索者の生活圏に近づいていく。\n・最後には、探索者の名前と体温が読み上げられるという。",
+  entities:"降る人々：空から降ってくる人型の影。顔はなく、両腕を体の横にまっすぐ下ろしている。\n\n双眼鏡の人：向かいのホームに立ち、こちらを見ている。電車が通らないため、決して近づけない。",
+  entrances:"・雨の夜、無人の駅で「降水確率100％」の表示を見続ける。\n・天気予報で自分の住む地域だけ気温が表示されなかった日に、駅のホームへ行く（未確認）。",
+  exits:"・影が降っていない場所を見つけ、そこに立ち続ける。ただし、その場所は少しずつ狭くなる。\n・天気予報が名前を読み終える前に、傘を閉じて目を閉じる（効果は未確認）。",
+  donts:"・傘をささないこと。影が傘の上に立つ。\n・降ってくる影を数えないこと。\n・向かいのホームの人物に手を振らないこと。振り返してくる。",
+  log:"記録003／下書き\n降水確率100％。雨は降っていない。\n人が降っている。\nアナウンスが、知らない町の天気を読み上げている。\nだんだん、自分の家に近づいている。",
+  tags:"駅, ホーム, 天気予報, 人雨, 影", updated:"2026-12-19"
+}
+];
+const ENTITIES=[
+ {name:"正面の人々",level:"Level 1:47",desc:"待合室の椅子に座り、正面を向き続ける実体。呼ばれた番号の持ち主が立つと、全員が一斉に顔を向ける。人数を数えると増える。",danger:"中"},
+ {name:"受付の人",level:"Level 1:47",desc:"受付カウンターの向こうにいる影。近づくほどカウンターごと遠ざかるため、姿を確認できない。",danger:"不明"},
+ {name:"養護教諭",level:"Level 36.5",desc:"保健室のドアの向こう側から名前を呼ぶ声。姿を見た記録はない。",danger:"低〜中"},
+ {name:"降る人々",level:"Level 人雨",desc:"空からゆっくり降ってくる人型の影。傘をさすと、その上に立ったままになる。",danger:"高"},
+ {name:"双眼鏡の人",level:"Level 人雨",desc:"向かいのホームからこちらを見ている人物。手を振ると、振り返してくる。",danger:"不明"}
+];
+const OBJECTS=[
+ {name:"番号札147",level:"Level 1:47",desc:"待合室に入った者が持っている番号札。見ていない間に数字が変わることがある。呼ばれても立ってはいけない。"},
+ {name:"体温計",level:"Level 36.5",desc:"廊下に等間隔で置かれた体温計。最初は必ず36.5℃を示すが、測り直すほど数値が上がる。"},
+ {name:"透明な傘",level:"Level 人雨",desc:"ホームの傘立てに置かれた傘。さすと人型の影が上に立つため、使用は推奨されない。"}
+];
+const LOGS=[
+ {title:"記録001 — 立たなかった",level:"Level 1:47",body:"01:47　待合室に到着。番号札は147番。\n01:47　アナウンス「画面前の方、147番。受付までお越しください」\n01:47　立たなかった。全員がこちらを向いた。\n01:47　まだ1時47分。人数を数えるのはやめた。さっきより増えている。"},
+ {title:"記録002 — 測り直し",level:"Level 36.5",body:"1回目　36.5℃。異常なし。\n2回目　36.5℃。廊下が少し長くなった。\n3回目　36.8℃。誰かが名前を呼んだ。\n4回目　測るのをやめた。ドアの札が「隔離室」に変わっていた。"},
+ {title:"記録003 — 降水確率100％",level:"Level 人雨",body:"降水確率100％。雨は降っていない。\n人が降っている。\nアナウンスが、知らない町の天気を読み上げている。\nだんだん、自分の家に近づいている。"}
+];
+const STORE_KEY="backrooms-wiki-custom-levels-v1";
+const app=document.getElementById("app");
+let filter={q:"",danger:"すべて",status:"すべて",sort:"designation"};
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function paras(s){return String(s||"").split(/\n\s*\n/).filter(Boolean).map(p=>"<p>"+esc(p).replace(/\n/g,"<br>")+"</p>").join("")||'<p class="muted">未記入</p>'}
+function bullets(s){
+  const lines=String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return '<p class="muted">未記入</p>';
+  if(lines.every(x=>x.startsWith("・")))return "<ul>"+lines.map(x=>"<li>"+esc(x.slice(1))+"</li>").join("")+"</ul>";
+  return paras(s);
+}
+function loadCustom(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]")}catch(e){return[]}}
+function saveCustom(list){localStorage.setItem(STORE_KEY,JSON.stringify(list))}
+function allLevels(){
+  const map=new Map(SEED_LEVELS.map(x=>[x.id,{...x,seed:true}]));
+  for(const x of loadCustom()) map.set(x.id,{...x,seed:map.has(x.id),custom:true});
+  return [...map.values()];
+}
+function findLevel(id){return allLevels().find(x=>x.id===id)}
+function slugify(s){
+  const base=String(s||"level").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return (base||"level")+"-"+Math.random().toString(36).slice(2,7);
+}
+function badges(l){
+  const dangerClass=/Class [45]|危険/.test(l.danger+" "+l.safety)?"red":/Class [01]/.test(l.danger)?"green":"";
+  return `<div class="badges"><span class="badge ${dangerClass}">${esc(l.danger)}</span><span class="badge">${esc(l.status)}</span><span class="badge">実体：${esc(l.entitiesPresent)}</span>${l.custom?'<span class="badge green">この端末で編集済み</span>':""}</div>`;
+}
+function levelCard(l){
+  return `<a class="level-card" href="#/level/${encodeURIComponent(l.id)}">
+    <div class="level-thumb"><span>LEVEL</span><b>${esc(l.designation.replace(/^Level\s*/i,""))}</b><span>${esc(l.status)}</span></div>
+    <div><h3>${esc(l.designation)}「${esc(l.title)}」</h3><p>${esc(l.summary)}</p>${badges(l)}
+    <p class="small muted">最終更新：${esc(l.updated||"—")}　タグ：${esc(l.tags||"なし")}</p></div></a>`;
+}
+function personSVG(){
+  return `<div class="person" aria-hidden="true"><svg viewBox="0 0 48 64"><circle cx="24" cy="10" r="8" fill="#24231a"/><path d="M14 22h20v18H14zM14 40h20l4 14h-9l-5-10-5 10h-9z" fill="#24231a"/></svg><div class="chair"></div></div>`;
+}
+function setNav(name){
+  document.querySelectorAll("#mainNav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===name));
+}
+function filteredLevels(){
+  let list=allLevels();
+  const q=filter.q.trim().toLowerCase();
+  if(q)list=list.filter(l=>JSON.stringify(l).toLowerCase().includes(q));
+  if(filter.danger!=="すべて")list=list.filter(l=>l.danger===filter.danger);
+  if(filter.status!=="すべて")list=list.filter(l=>l.status===filter.status);
+  list.sort((a,b)=>filter.sort==="updated"
+    ? String(b.updated).localeCompare(String(a.updated))
+    : a.designation.localeCompare(b.designation,"ja",{numeric:true}));
+  return list;
+}
+function searchControls(){
+  const dangers=["すべて",...new Set(allLevels().map(x=>x.danger))];
+  const statuses=["すべて","下書き","要調査","公開記事"];
+  return `<div class="searchbar">
+    <input type="search" id="q" placeholder="階層名・番号・タグ・本文を検索" value="${esc(filter.q)}" aria-label="階層を検索">
+    <select id="sort" aria-label="並び替え">
+      <option value="designation" ${filter.sort==="designation"?"selected":""}>番号順</option>
+      <option value="updated" ${filter.sort==="updated"?"selected":""}>更新順</option>
+    </select>
+    <button class="btn" id="randomBtn" type="button">ランダムな階層</button>
+  </div>
+  <div class="chips" aria-label="危険度フィルター">${dangers.map(d=>`<button type="button" class="chip ${filter.danger===d?"on":""}" data-danger="${esc(d)}">${esc(d)}</button>`).join("")}</div>
+  <div class="chips" aria-label="状態フィルター">${statuses.map(s=>`<button type="button" class="chip ${filter.status===s?"on":""}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+}
+function bindSearch(rerender){
+  const q=document.getElementById("q");
+  if(q)q.addEventListener("input",()=>{filter.q=q.value;const pos=q.selectionStart;rerender();const n=document.getElementById("q");if(n){n.focus();n.setSelectionRange(pos,pos)}});
+  const sort=document.getElementById("sort");
+  if(sort)sort.addEventListener("change",()=>{filter.sort=sort.value;rerender()});
+  document.querySelectorAll("[data-danger]").forEach(b=>b.onclick=()=>{filter.danger=b.dataset.danger;rerender()});
+  document.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{filter.status=b.dataset.status;rerender()});
+  const r=document.getElementById("randomBtn");
+  if(r)r.onclick=()=>{const list=allLevels();location.hash="#/level/"+encodeURIComponent(list[Math.floor(Math.random()*list.length)].id)};
+}
+function renderHome(){
+  setNav("home");
+  const levels=allLevels(), featured=findLevel("level-147")||levels[0], list=filteredLevels();
+  app.innerHTML=`
+  <section class="hero">
+    <div class="clock">1:47</div>
+    <div class="stamp">REC ● 2003.08.14 AM 1:47　／　ORIGINAL LEVEL ARCHIVE</div>
+    <h1>入ってはいけない<br>場所の記録。</h1>
+    <p class="lead">オリジナルBackrooms階層のためのWiki。待合室、保健室への廊下、人が降る駅のホーム。まずはサイトの器ができた。ここから階層を増やしていく。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#/level/${encodeURIComponent(featured.id)}">注目の階層を読む</a>
+      <a class="btn" href="#/new">＋ 新規階層を作る</a>
+      <a class="btn" href="#/guide">書き方ガイド</a>
+    </div>
+    <div class="waiting"><div class="chair-row">${personSVG().repeat(7)}</div></div>
+  </section>
+  <div class="grid">
+    <section class="card">
+      <h2>階層一覧</h2>
+      ${searchControls()}
+      <div class="level-list">${list.length?list.map(levelCard).join(""):'<div class="empty"><p><b>該当する階層がありません。</b></p><p class="muted">まだ記録されていない場所かもしれません。</p><a class="btn primary" href="#/new">新規階層として記録する</a></div>'}</div>
+    </section>
+    <aside>
+      <section class="card">
+        <h2>お知らせ</h2>
+        <div class="notice"><b>番号が呼ばれても、立たないでください。</b><br><span class="small">Level 1:47の調査は継続中です。</span></div>
+        <ul class="side-list">
+          <li><a href="#/level/level-147">Level 1:47「放送終了後の待合室」</a><br><span class="small muted">下書き記事を公開</span></li>
+          <li><a href="#/level/level-365">Level 36.5「体温の廊下」</a><br><span class="small muted">要調査</span></li>
+          <li><a href="#/level/level-hitoame">Level 人雨「降水確率100％のホーム」</a><br><span class="small muted">要調査</span></li>
+        </ul>
+      </section>
+      <section class="card" style="margin-top:18px">
+        <h2>カテゴリ</h2>
+        <ul class="side-list">
+          <li><a href="#/levels">階層</a> <span class="muted">（${levels.length}件）</span></li>
+          <li><a href="#/entities">実体</a> <span class="muted">（${ENTITIES.length}件）</span></li>
+          <li><a href="#/objects">オブジェクト</a> <span class="muted">（${OBJECTS.length}件）</span></li>
+          <li><a href="#/logs">探索ログ</a> <span class="muted">（${LOGS.length}件）</span></li>
+        </ul>
+      </section>
+      <section class="card" style="margin-top:18px">
+        <h2>最近の更新</h2>
+        <ul class="side-list">${[...levels].sort((a,b)=>String(b.updated).localeCompare(String(a.updated))).slice(0,5).map(l=>`<li><a href="#/level/${encodeURIComponent(l.id)}">${esc(l.designation)}「${esc(l.title)}」</a><br><span class="small muted">${esc(l.updated||"")}・${esc(l.status)}</span></li>`).join("")}</ul>
+      </section>
+    </aside>
+  </div>`;
+  bindSearch(renderHome);
+}
+function renderLevels(){
+  setNav("levels");
+  const list=filteredLevels();
+  app.innerHTML=`<section class="card"><p class="kicker">CATEGORY</p><h1 style="margin:0 0 6px">階層一覧</h1>
+  <p class="muted">記録されているオリジナル階層の一覧。検索と危険度・状態での絞り込みができます。</p>
+  ${searchControls()}
+  <div class="level-list">${list.length?list.map(levelCard).join(""):'<div class="empty"><b>該当する階層がありません。</b><p><a class="btn primary" href="#/new">新規階層を作る</a></p></div>'}</div></section>`;
+  bindSearch(renderLevels);
+}
+function articleMarkdown(l){
+  return `# ${l.designation}「${l.title}」\n\n- 生存難易度: ${l.danger}\n- 安全性: ${l.safety}\n- 実体の有無: ${l.entitiesPresent}\n- 推奨人数: ${l.recommended}\n- 状態: ${l.status}\n\n${l.summary}\n\n## 概要\n${l.description}\n\n## 性質\n${l.properties}\n\n## 実体\n${l.entities}\n\n## 入口\n${l.entrances}\n\n## 出口\n${l.exits}\n\n## してはいけないこと\n${l.donts}\n\n## 探索ログ\n${l.log}\n\nタグ: ${l.tags}\n`;
+}
+function renderArticle(id){
+  setNav("levels");
+  const l=findLevel(id);
+  if(!l){app.innerHTML='<section class="empty"><h1>記事が見つかりません</h1><p>その階層は、まだ記録されていないか、すでに消えています。</p><a class="btn primary" href="#/levels">階層一覧へ</a></section>';return}
+  document.title=`${l.designation}「${l.title}」 | BACKROOMS WIKI`;
+  app.innerHTML=`<article class="article">
+    <p class="kicker">ORIGINAL LEVEL ／ ${esc(l.status)}</p>
+    <h1>${esc(l.designation)}「${esc(l.title)}」</h1>
+    <p class="muted">最終更新：${esc(l.updated||"—")}　タグ：${esc(l.tags||"なし")}</p>
+    ${badges(l)}
+    <div class="toolbar">
+      <a class="btn small" href="#/edit/${encodeURIComponent(l.id)}">この記事を編集</a>
+      <button class="btn small" id="copyMd" type="button">Markdownをコピー</button>
+      <a class="btn small" href="#/levels">階層一覧へ戻る</a>
+    </div>
+    <p style="font-size:17px"><b>${esc(l.summary)}</b></p>
+    <div class="article-grid">
+      <div>
+        <nav class="toc" aria-label="目次"><b>目次</b><ol>
+          <li><a href="#sec-desc">概要</a></li><li><a href="#sec-prop">性質</a></li>
+          <li><a href="#sec-ent">実体</a></li><li><a href="#sec-in">入口</a></li>
+          <li><a href="#sec-out">出口</a></li><li><a href="#sec-dont">してはいけないこと</a></li>
+          <li><a href="#sec-log">探索ログ</a></li>
+        </ol></nav>
+        <h2 id="sec-desc">概要</h2>${paras(l.description)}
+        <h2 id="sec-prop">性質</h2>${bullets(l.properties)}
+        <h2 id="sec-ent">実体</h2>${paras(l.entities)}
+        <h2 id="sec-in">入口</h2>${bullets(l.entrances)}
+        <h2 id="sec-out">出口</h2>${bullets(l.exits)}
+        <h2 id="sec-dont">してはいけないこと</h2><div class="notice">${bullets(l.donts)}</div>
+        <h2 id="sec-log">探索ログ</h2><blockquote class="log">${esc(l.log||"記録なし")}</blockquote>
+      </div>
+      <aside class="infobox" aria-label="階層情報">
+        <div class="visual"><span>LEVEL</span><b>${esc(l.designation.replace(/^Level\s*/i,""))}</b><span>${esc(l.title)}</span></div>
+        <table>
+          <tr><th>生存難易度</th><td>${esc(l.danger)}</td></tr>
+          <tr><th>安全性</th><td>${esc(l.safety)}</td></tr>
+          <tr><th>実体の有無</th><td>${esc(l.entitiesPresent)}</td></tr>
+          <tr><th>推奨人数</th><td>${esc(l.recommended)}</td></tr>
+          <tr><th>状態</th><td>${esc(l.status)}</td></tr>
+          <tr><th>最終更新</th><td>${esc(l.updated||"—")}</td></tr>
+        </table>
+      </aside>
+    </div>
+  </article>`;
+  document.getElementById("copyMd").onclick=async e=>{
+    try{await navigator.clipboard.writeText(articleMarkdown(l));e.target.textContent="コピーしました"}
+    catch(err){e.target.textContent="コピーできませんでした"}
+  };
+}
+function renderIndex(kind){
+  const conf={
+    entities:{nav:"entities",title:"実体一覧",lead:"階層の中で確認された実体の記録。姿が見えないものほど、記録を疑うこと。",
+      items:ENTITIES.map(x=>`<section class="card"><h2>${esc(x.name)}</h2><p class="muted">出現階層：${esc(x.level)}　危険度：${esc(x.danger)}</p><p>${esc(x.desc)}</p></section>`)},
+    objects:{nav:"objects",title:"オブジェクト一覧",lead:"階層内で見つかる物品の記録。拾う前に、持ち主がまだ座っていないか確認すること。",
+      items:OBJECTS.map(x=>`<section class="card"><h2>${esc(x.name)}</h2><p class="muted">発見階層：${esc(x.level)}</p><p>${esc(x.desc)}</p></section>`)},
+    logs:{nav:"logs",title:"探索ログ",lead:"探索者から回収された記録。時刻が進んでいないものは、内容も進んでいないとは限らない。",
+      items:LOGS.map(x=>`<section class="card"><h2>${esc(x.title)}</h2><p class="muted">${esc(x.level)}</p><blockquote class="log">${esc(x.body)}</blockquote></section>`)}
+  }[kind];
+  setNav(conf.nav);
+  app.innerHTML=`<p class="kicker">CATEGORY</p><h1 style="margin:0 0 6px">${conf.title}</h1><p class="muted">${conf.lead}</p>
+  <div style="display:grid;gap:16px;margin-top:18px">${conf.items.join("")}</div>`;
+}
+const FIELDS=[
+ ["designation","階層番号","Level 1:47 のような表記",false],
+ ["title","階層名","放送終了後の待合室",false],
+ ["status","状態","下書き／要調査／公開記事",false],
+ ["danger","生存難易度","Class 0〜Class 5 など",false],
+ ["safety","安全性","安全／不安定／危険 など",false],
+ ["entitiesPresent","実体の有無","なし／少数／多数／不明",false],
+ ["recommended","推奨人数","1人、行かないこと、など",false],
+ ["tags","タグ","カンマ区切り",false],
+ ["summary","要約","一覧と記事冒頭に出る一文",true],
+ ["description","概要","その場所がどんな空間か",true],
+ ["properties","性質","1行に1つ。「・」で始めると箇条書きになります",true],
+ ["entities","実体","名前と特徴",true],
+ ["entrances","入口","どうやって入ってしまうか",true],
+ ["exits","出口","どうやって出るか。未確認でもよい",true],
+ ["donts","してはいけないこと","この階層のルール",true],
+ ["log","探索ログ","記録形式で書くと雰囲気が出ます",true]
+];
+function renderForm(id){
+  setNav(id?"levels":"new");
+  const editing=id?findLevel(id):null;
+  if(id&&!editing){app.innerHTML='<section class="empty"><h1>編集する記事がありません</h1><a class="btn" href="#/levels">一覧へ</a></section>';return}
+  const v=editing||{designation:"Level ",title:"",status:"下書き",danger:"Class 2",safety:"不安定",entitiesPresent:"不明",recommended:"1人",tags:"",summary:"",description:"",properties:"・",entities:"",entrances:"・",exits:"・",donts:"・",log:""};
+  app.innerHTML=`<section class="card">
+    <p class="kicker">${editing?"EDIT ARTICLE":"NEW ARTICLE"}</p>
+    <h1 style="margin:0 0 6px">${editing?"記事を編集":"新規階層を作る"}</h1>
+    <p class="muted">保存すると、この端末のブラウザ内に下書きとして残り、一覧・検索・記事ページに表示されます。正式記事としてサイト本体に載せたいときは、保存後に記事ページからMarkdownをコピーして共有してください。</p>
+    <form id="levelForm" class="form" style="margin-top:18px">
+      ${FIELDS.map(([key,label,hint,full])=>{
+        if(key==="status")return `<div class="field"><label for="f-${key}">${label}</label><select id="f-${key}" name="${key}">${["下書き","要調査","公開記事"].map(s=>`<option ${v[key]===s?"selected":""}>${s}</option>`).join("")}</select><span class="hint">${hint}</span></div>`;
+        if(key==="danger")return `<div class="field"><label for="f-${key}">${label}</label><select id="f-${key}" name="${key}">${["Class 0","Class 1","Class 2","Class 3","Class 4","Class 5","Class ?"].map(s=>`<option ${v[key]===s?"selected":""}>${s}</option>`).join("")}</select><span class="hint">${hint}</span></div>`;
+        return `<div class="field ${full?"full":""}"><label for="f-${key}">${label}</label>${full
+          ?`<textarea id="f-${key}" name="${key}" ${key==="summary"?'required':""}>${esc(v[key]||"")}</textarea>`
+          :`<input id="f-${key}" name="${key}" value="${esc(v[key]||"")}" ${["designation","title"].includes(key)?"required":""}>`}<span class="hint">${hint}</span></div>`;
+      }).join("")}
+      <div class="field full"><div class="toolbar">
+        <button class="btn primary" type="submit">保存して記事を見る</button>
+        <a class="btn" href="${editing?"#/level/"+encodeURIComponent(editing.id):"#/levels"}">キャンセル</a>
+        ${editing&&editing.custom?'<button class="btn danger" type="button" id="resetBtn">この端末の編集を消す</button>':""}
+      </div><p class="small muted" id="formMsg" role="status"></p></div>
+    </form></section>`;
+  document.getElementById("levelForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const data={};
+    for(const [key] of FIELDS)data[key]=e.target.elements[key].value.trim();
+    data.id=editing?editing.id:slugify(data.designation+" "+data.title);
+    data.updated=new Date().toISOString().slice(0,10);
+    const custom=loadCustom().filter(x=>x.id!==data.id);
+    custom.push(data);saveCustom(custom);
+    location.hash="#/level/"+encodeURIComponent(data.id);
+  });
+  const reset=document.getElementById("resetBtn");
+  if(reset)reset.onclick=()=>{
+    if(!confirm("この端末に保存した編集を消しますか？"))return;
+    saveCustom(loadCustom().filter(x=>x.id!==editing.id));
+    location.hash="#/levels";
+  };
+}
+function renderGuide(){
+  setNav("guide");
+  app.innerHTML=`<article class="article">
+    <p class="kicker">WRITING GUIDE</p><h1>階層記事の書き方</h1>
+    <p>Backroomsの階層記事は、「怖い場所の説明」であると同時に、「入ってしまった人への注意書き」です。次の順で書くと、Wikiらしくなります。</p>
+    <h2>1. 一文で言える異常を決める</h2>
+    <p>例：「時計が1時47分で止まった待合室」「すべての温度計が36.5℃を示す廊下」。場所そのものは日常的で、ルールが1つだけ壊れていると強いです。</p>
+    <h2>2. してはいけないことを決める</h2>
+    <p>「番号が呼ばれても立つな」「体温を測り直すな」のような、読者が守りたくなる／破りたくなるルールが階層の核になります。</p>
+    <h2>3. 入口と出口は、少しだけ未確認にする</h2>
+    <p>全部説明しきらないこと。「出口があるらしい」「ただし記録はない」という余白が、Wiki記事の怖さになります。</p>
+    <h2>4. 探索ログで終わらせる</h2>
+    <p>最後に短い記録を置くと、設定資料が「実際に誰かが入った場所」に変わります。時刻、体温、人数など、数字が少しずつ狂っていく書き方がおすすめです。</p>
+    <div class="notice"><b>注意：</b>既存Wikiの文章・画像・階層設定をそのまま使わず、自分の場所・自分のルールで書きましょう。</div>
+    <p><a class="btn primary" href="#/new">新規階層を作る</a></p>
+  </article>`;
+}
+function router(){
+  if(location.hash.startsWith("#sec-")){
+    const el=document.getElementById(location.hash.slice(1));
+    if(el)el.scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  document.title="BACKROOMS WIKI — オリジナル階層記録";
+  const hash=location.hash||"#/";
+  const parts=hash.replace(/^#\//,"").split("/").map(decodeURIComponent);
+  if(parts[0]===""||parts[0]==="home")renderHome();
+  else if(parts[0]==="levels")renderLevels();
+  else if(parts[0]==="level")renderArticle(parts[1]);
+  else if(parts[0]==="entities"||parts[0]==="objects"||parts[0]==="logs")renderIndex(parts[0]);
+  else if(parts[0]==="new")renderForm(null);
+  else if(parts[0]==="edit")renderForm(parts[1]);
+  else if(parts[0]==="guide")renderGuide();
+  else renderHome();
+  if(!hash.includes("#sec-"))window.scrollTo({top:0});
+}
+window.addEventListener("hashchange",router);
+router();
+</script>
+</body>
+</html>
