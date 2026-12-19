@@ -1,0 +1,31 @@
+{
+  // Backrooms Wiki API（Cloudflare Workers + D1、無料枠）
+  // デプロイ前に差し替えるもの:
+  //   1. d1_databases[0].database_id … `wrangler d1 create backrooms-wiki-db` の出力
+  //   2. vars.GOOGLE_CLIENT_ID        … 設定済み（プロジェクト backrooms-wiki-518205）
+  //   3. kv_namespaces[0].id          … `wrangler kv namespace create IMAGES` の出力
+  //   4. secret ADMIN_SETUP_CODE_HASH … `wrangler secret put ADMIN_SETUP_CODE_HASH`
+  //      （初回管理者claim用セットアップコードの SHA-256 ハッシュ hex）
+  "name": "backrooms-wiki-api",
+  "main": "src/index.js",
+  "compatibility_date": "2025-01-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "backrooms-wiki-db",
+      "database_id": "f67e69c5-8faa-4386-bf04-a5d1929587d8",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // 画像ストレージ（KV）。作成: wrangler kv namespace create IMAGES
+  // 出力された id を差し替える。R2 を使う場合は r2_buckets binding 名 IMAGES でも可
+  // （Worker側は KV/R2 両対応の抽象化済み）。
+  "kv_namespaces": [
+    { "binding": "IMAGES", "id": "090cf1c878224a5e97a4fd34efacc951" }
+  ],
+  "vars": {
+    "GOOGLE_CLIENT_ID": "150025359170-gffe91eob3k36ugcqa49u2nj0obckinf.apps.googleusercontent.com"
+  },
+  "observability": { "enabled": true }
+}
