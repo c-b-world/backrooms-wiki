@@ -183,7 +183,8 @@ function renderUserBox() {
 }
 function renderLeftNav() {
   const counts = (type) => state.pages.filter((p) => p.type === type).length;
-  const cats = [...new Set(state.pages.flatMap((p) => p.categories || []))];
+  const cats = [...new Set(state.pages.flatMap((p) => p.categories || []))]
+    .filter((c) => !["階層", "実体", "オブジェクト", "探索ログ"].includes(c));
   document.getElementById("leftNav").innerHTML = `
     <h3>カテゴリ</h3>
     <a href="#/">トップページ</a>
